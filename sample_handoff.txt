@@ -1,0 +1,30 @@
+Project: Billing Platform Migration
+Role: Incoming Backend Engineer
+Manager: Priya
+Primary Repo: github.com/acme/billing-core
+
+Current priorities:
+- Stabilize invoice generation latency (p95 > 2.5s)
+- Finish Stripe webhook retry logic
+- Reduce flaky tests in payment reconciliation suite
+
+Key systems:
+- billing-core service (Python/FastAPI)
+- billing-worker queue consumers
+- Stripe + internal ledger service
+
+Open risks:
+- Webhook idempotency is inconsistent for partial failures
+- Legacy cron job may duplicate invoice reminders
+
+First-week suggested tasks:
+- Run local stack and replay staging webhooks
+- Review last 10 incident notes in Notion
+- Pair with SRE on queue backpressure dashboard
+- Ship one low-risk bug fix to learn deployment path
+
+People map:
+- Priya (manager)
+- Dan (staff engineer, webhook owner)
+- Mei (SRE)
+- Carla (PM)
